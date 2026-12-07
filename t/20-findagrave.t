@@ -4,10 +4,12 @@ use strict;
 use warnings;
 use Test::Most;
 use Test::URI;
+use lib 't/lib';
+use Online;
 
 FINDAGRAVE: {
-	unless(-e 't/online.enabled') {
-		plan skip_all => 'On-line tests disabled';
+	unless(-e 't/online.enabled' && Online::site_available()) {
+		plan skip_all => 'On-line tests disabled or site is blocking automated clients';
 	} else {
 		plan tests => 15;
 

@@ -4,11 +4,13 @@ use strict;
 use warnings;
 
 use Test::Most tests => 6;
+use lib 't/lib';
+use Online;
 
 BEGIN { use_ok('Genealogy::FindaGrave') }
 
 NEW: {
-	if(-e 't/online.enabled') {
+	if(-e 't/online.enabled' && Online::site_available()) {
 		my %args = (
 			'firstname' => 'john',
 			'lastname' => 'smith',
@@ -31,7 +33,7 @@ NEW: {
 		cmp_ok($obj2->{firstname}, 'eq', 'nigel', 'clone adds new args');
 	} else {
 		SKIP: {
-			skip('On-line tests disabled', 5);
+			skip('On-line tests disabled or site is blocking automated clients', 5);
 		}
 	}
 }

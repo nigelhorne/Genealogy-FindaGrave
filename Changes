@@ -1,5 +1,9 @@
 Revision history for Genealogy::FindaGrave
 
+0.09	Sun Dec  6 19:00:00 EST 2026
+	new() reports a clear warning when the site refuses access (403 Forbidden)
+	Online tests are skipped when the site is blocking automated clients
+
 0.08	Tue Jan 14 14:34:36 EST 2025
 	Connect to squid port when proxy is set
 	Ensure new() fails properly when the API gives an error

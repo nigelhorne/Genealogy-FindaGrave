@@ -149,6 +149,10 @@ sub new {
 
 	my $resp = $ua->get($url);
 
+	if($resp->code() == 403) {
+		Carp::carp("Access to $url was refused (403 Forbidden); the site is blocking automated clients");
+		return;
+	}
 	if($resp->is_error()) {
 		Carp::carp("API returned error: on $url ", $resp->status_line());
 		return;

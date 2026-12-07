@@ -18,6 +18,7 @@ t/cv.t
 t/dist.t
 t/gv.t
 t/kwalitee.t
+t/lib/Online.pm
 t/manifest.t
 t/metrics.t
 t/modules-used.t

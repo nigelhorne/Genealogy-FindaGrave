@@ -3,8 +3,10 @@
 use strict;
 use warnings;
 use Test::Most;
+use lib 't/lib';
+use Online;
 
-if(-e 't/online.enabled') {
+if(-e 't/online.enabled' && Online::site_available()) {
 	plan tests => 4;
 
 	use_ok('Genealogy::FindaGrave');
@@ -65,7 +67,7 @@ if(-e 't/online.enabled') {
 		ok(!defined($entry), 'No entries returned for invalid data');
 	};
 } else {
-	plan skip_all => 'On-line tests disabled';
+	plan skip_all => 'On-line tests disabled or site is blocking automated clients';
 }
 
 done_testing();
